@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크리스마스 캐롤 기타 노래방</title>
+<meta name="claude:search" content="크리스마스 캐롤 7곡을 기타 반주로 재생하면서 가사와 코드가 박자에 맞춰 하이라이트되는 노래방 페이지. 전구를 눌러 곡을 고르고, 지금 코드의 운지표를 보며 따라 치고, 빠르기와 멜로디를 조절한다. 초록 밤하늘과 전구, 눈밭 그림. Christmas carol karaoke, guitar chord sing-along player.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--night:#0c3326;--pine:#1f5a43;--snow:#fff;--ink:#1d2925;--soft:#5a6a63;--red:#b3261e;--gold:#f3c14b;--line:#d9e2dd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:210px}
+h1,h2{font-family:"Gowun Batang","Noto Serif KR",serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;background:linear-gradient(var(--night),var(--pine));color:#fff;overflow:hidden}
+#scene{position:absolute;inset:auto 0 -1px;width:100%;height:190px;display:block}
+header .wrap{position:relative;padding-block:0 118px;text-align:center}
+nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-inline:calc(-1*max(4vw,16px))}
+nav button{position:relative;padding:58px 4px 6px;font-size:15px;line-height:1.3;word-break:keep-all;display:flex;justify-content:center;opacity:.82}
+nav svg{position:absolute;top:0;left:0;width:100%;height:58px;overflow:visible}
+nav .glow{opacity:0;transition:opacity .15s}
+nav button[aria-current=true]{opacity:1;font-weight:700}
+nav button[aria-current=true] .glow{opacity:.45}
+nav button[aria-current=true].beat .glow{opacity:1}
+nav button:hover{opacity:1}
+header h1{font-size:clamp(32px,5.4vw,52px);margin-top:26px}
+@media(max-width:640px){nav{display:flex;overflow-x:auto;scrollbar-width:none}nav button{flex:0 0 104px;font-size:14px}}
+</style>
+<header>
+<svg id="scene" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="wrap"><nav id="nav" aria-label="곡 목록"></nav><h1>크리스마스 캐롤</h1></div>
+</header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px 48px;align-items:start;padding-top:18px}
+main h2{font-size:clamp(28px,3.6vw,40px);color:var(--red)}
+#info{color:var(--soft);margin:6px 0 10px}
+#lyr{padding-bottom:20px}
+.ln{padding:27px 12px 5px;margin-inline:-12px;border-radius:12px;font-size:clamp(20px,2.7vw,27px);line-height:1.35;cursor:pointer;scroll-margin:200px 0 260px}
+.ln+.ln{margin-top:1px}
+.ln.now{background:#eaf3ee}
+.ln:hover{background:#f3f7f5}.ln.now:hover{background:#eaf3ee}
+.w{display:inline-block;white-space:nowrap;margin-right:.32em;padding-top:0}
+.ln .w{margin-top:0}
+.s{position:relative;display:inline-block;border-radius:6px;padding-inline:1px}
+.s b{position:absolute;left:0;bottom:100%;font-size:15px;line-height:20px;padding:0 3px;margin-left:-2px;border-radius:5px;color:var(--pine)}
+.ln .w:has(b){margin-bottom:0}
+.s.past{color:var(--red)}
+.s.on{background:var(--red);color:#fff}
+.s b.on{background:var(--gold);color:#2a1d00}
+aside{position:sticky;top:20px;display:grid;gap:18px}
+#cur{background:var(--night);color:#fff;border-radius:18px;padding:16px;display:grid;justify-items:center}
+#cur span,#nx span{font-size:14px}
+#cur strong{font-size:52px;line-height:1.1;color:var(--gold)}
+#cur svg{width:150px}
+#nx{display:flex;align-items:center;gap:14px;padding-inline:8px}
+#nx strong{font-size:28px;display:block;line-height:1.2}#nx svg{width:84px;margin-left:auto}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}
+aside{order:-1;top:0;z-index:2;grid-template-columns:3fr 2fr;gap:0;background:var(--night);color:#fff;margin-inline:calc(-1*max(4vw,16px));padding:8px max(4vw,16px)}
+main{padding-top:0}#cur{padding:0;grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:14px;border-radius:0}#cur span{align-self:end}#cur strong{font-size:34px;grid-column:1}#cur svg{width:68px;grid-column:2;grid-row:1/3}
+#nx{padding:0}#nx svg{width:56px}#nx strong{font-size:24px}.ln{font-size:19px;scroll-margin:130px 0 260px}.s b{font-size:14px;padding:0 1px;margin-left:-1px}}
+</style>
+<main class="wrap">
+<section><h2 id="ttl"></h2><p id="info"></p><div id="lyr"></div></section>
+<aside aria-label="코드 운지표"><div id="cur"><span>지금 코드</span><strong id="cn"></strong><svg id="cs" viewBox="0 0 100 112"></svg></div>
+<div id="nx"><div><span>다음 코드</span><strong id="nn"></strong></div><svg id="ns" viewBox="0 0 100 112"></svg></div></aside>
+</main>
+<style>
+#bar{position:fixed;inset:auto 0 0;background:var(--night);color:#fff;z-index:3;padding-bottom:env(safe-area-inset-bottom,0px)}
+#bar .wrap{padding-block:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 22px;align-items:center}
+#seek{grid-column:1/-1}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--gold);cursor:pointer}
+.tr{display:flex;align-items:center;gap:6px}.tr button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.tr svg{width:22px;fill:currentColor}#play{width:60px;height:60px;background:var(--red)}#play svg{width:28px}
+#tempoL{display:grid;grid-template-columns:auto minmax(70px,190px) 5.2em;gap:10px;align-items:center;justify-content:center;font-size:15px}
+.tg{display:flex;gap:6px;flex-wrap:wrap}.tg button{padding:0 13px;border-radius:22px;font-size:15px;border:1.5px solid #6d9382}
+.tg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1d00;font-weight:500}.tg button:disabled{opacity:.45;cursor:default}
+@media(max-width:860px){#bar .wrap{grid-template-columns:auto minmax(0,1fr);column-gap:12px}.tg{grid-column:1/-1;justify-content:center;flex-wrap:nowrap}.tg button{padding:0 11px;font-size:14px;white-space:nowrap}}
+@media(max-width:480px){#tempoL{grid-template-columns:minmax(0,1fr);gap:0;text-align:center;font-size:14px}#tempoL label{display:none}.tr{gap:0}}
+</style>
+<div id="bar"><div class="wrap">
+<input type="range" id="seek" min="0" max="1000" value="0" aria-label="재생 위치">
+<div class="tr"><button id="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button><button id="play" aria-label="재생"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4l14 8-14 8z"/></svg></button><button id="next" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4l11 8L4 20z"/></svg></button></div>
+<div id="tempoL"><label for="tempo">빠르기</label><input type="range" id="tempo" min="50" max="130" step="5" value="100"><output id="tv" for="tempo"></output></div>
+<div class="tg"><button id="gt" aria-pressed="true">기타</button><button id="ml" aria-pressed="true">멜로디</button><button id="ck" aria-pressed="false">박자음</button><button id="rp" aria-pressed="false">한 곡 반복</button></div>
+</div></div>
+<script>
+{
+// 곡 데이터: lines[].w = 단어 > [글자, 시작 박, 길이, 코드], n = 멜로디 [시작 박, 길이, 미디음]
+const SONGS=[
+{"t":"고요한 밤 거룩한 밤","bpm":84,"bar":3,"pk":0,"len":72.0,"mel":true,"lines":[{"b":0,"r":0,"w":[[["고",0,1.5,"C"],["요",1.5,0.5,""],["한",2.0,1.0,""]],[["밤",3.0,3.0,""]],[["거",6.0,1.5,""],["룩",7.5,0.5,""],["한",8.0,1.0,""]],[["밤",9.0,3.0,""]],[["어",12.0,2.0,"Dm"],["둠",14.0,1.0,""],["에",15.0,3.0,"G7"]],[["묻",18.0,2.0,"C"],["힌",20.0,1.0,""]],[["밤",21.0,3.0,"C7"]]]},{"b":24.0,"r":0,"w":[[["주",24.0,2.0,"F"],["의",26.0,1.0,""]],[["부",27.0,2.0,""],["모",29.0,1.0,""]],[["앉",30.0,2.0,"C"],["아",32.0,1.0,""],["서",33.0,3.0,""]],[["감",36.0,2.0,"F"],["사",38.0,1.0,""],["기",39.0,2.0,""],["도",41.0,1.0,""]],[["드",42.0,2.0,"C"],["릴",44.0,1.0,""],["때",45.0,3.0,""]]]},{"b":48.0,"r":0,"w":[[["아",48.0,2.0,"Dm"],["기",50.0,1.0,""]],[["잘",51.0,1.5,"G7"],["도",52.5,0.5,""]],[["잔",53.0,1.0,""],["다",54.0,6.0,"C"]],[["아",60.0,2.0,""],["기",62.0,1.0,""]],[["잘",63.0,1.5,"G7"],["도",64.5,0.5,""]],[["잔",65.0,1.0,""],["다",66.0,6.0,"C"]]]}],"n":[[0,1.5,67],[1.5,0.5,69],[2.0,1.0,67],[3.0,3.0,64],[6.0,1.5,67],[7.5,0.5,69],[8.0,1.0,67],[9.0,3.0,64],[12.0,2.0,74],[14.0,1.0,74],[15.0,3.0,71],[18.0,2.0,72],[20.0,1.0,72],[21.0,3.0,67],[24.0,2.0,69],[26.0,1.0,69],[27.0,1.5,72],[28.5,0.5,71],[29.0,1.0,69],[30.0,1.5,67],[31.5,0.5,69],[32.0,1.0,67],[33.0,3.0,64],[36.0,2.0,69],[38.0,1.0,69],[39.0,1.5,72],[40.5,0.5,71],[41.0,1.0,69],[42.0,1.5,67],[43.5,0.5,69],[44.0,1.0,67],[45.0,3.0,64],[48.0,2.0,74],[50.0,1.0,74],[51.0,1.5,77],[52.5,0.5,74],[53.0,1.0,71],[54.0,3.0,72],[57.0,3.0,76],[60.0,1.0,72],[61.0,1.0,67],[62.0,1.0,64],[63.0,1.5,67],[64.5,0.5,65],[65.0,1.0,62],[66.0,6.0,60]]},
+{"t":"저 들 밖에 한밤중에","bpm":104,"bar":3,"pk":1,"len":73.0,"mel":true,"lines":[{"b":0,"r":0,"w":[[["저",0,1.0,"C"]],[["들",1.0,2.0,""]],[["밖",3.0,1.0,""],["에",4.0,2.0,""]],[["한",6.0,1.0,""],["밤",7.0,1.0,"F"],["중",8.0,2.0,"C"],["에",10.0,2.0,""]],[["양",12.0,1.0,""]],[["틈",13.0,1.0,"F"],["에",14.0,2.0,""]],[["자",16.0,1.0,"C"],["던",17.0,2.0,""]],[["목",19.0,1.0,""],["자",20.0,2.0,"G7"],["들",22.0,2.0,"C"]]]},{"b":24.0,"r":0,"w":[[["천",24.0,1.0,"C"],["사",25.0,2.0,""],["들",27.0,1.0,""],["이",28.0,2.0,""]],[["전",30.0,1.0,""],["하",31.0,1.0,"F"],["여",32.0,2.0,""],["준",34.0,2.0,"C"]],[["주",36.0,1.0,""]],[["나",37.0,1.0,"F"]],[["신",38.0,2.0,"C"],["소",40.0,1.0,""],["식",41.0,2.0,""]],[["들",43.0,1.0,""],["었",44.0,2.0,"G7"],["네",46.0,2.0,"C"]]]},{"b":48.0,"r":0,"w":[[["노",48.0,1.0,"C"],["엘",49.0,2.0,""]],[["노",51.0,1.0,""],["엘",52.0,2.0,""]],[["노",54.0,1.0,"F"],["엘",55.0,2.0,""]],[["노",57.0,1.0,"C"],["엘",58.0,3.0,""]],[["이",61.0,1.0,"F"],["스",62.0,1.0,""],["라",63.0,1.0,""],["엘",64.0,1.0,""]],[["왕",65.0,1.0,"C"],["이",66.0,1.0,""]],[["나",67.0,1.0,""],["셨",68.0,2.0,"G7"],["네",70.0,3.0,"C"]]]}],"n":[[0,0.5,64],[0.5,0.5,62],[1.0,1.5,60],[2.5,0.5,62],[3.0,0.5,64],[3.5,0.5,65],[4.0,2.0,67],[6.0,0.5,69],[6.5,0.5,71],[7.0,1.0,72],[8.0,1.0,71],[9.0,1.0,69],[10.0,2.0,67],[12.0,0.5,69],[12.5,0.5,71],[13.0,1.0,72],[14.0,1.0,71],[15.0,1.0,69],[16.0,1.0,67],[17.0,1.0,69],[18.0,1.0,71],[19.0,1.0,72],[20.0,1.0,67],[21.0,1.0,65],[22.0,2.0,64],[24.0,0.5,64],[24.5,0.5,62],[25.0,1.5,60],[26.5,0.5,62],[27.0,0.5,64],[27.5,0.5,65],[28.0,2.0,67],[30.0,0.5,69],[30.5,0.5,71],[31.0,1.0,72],[32.0,1.0,71],[33.0,1.0,69],[34.0,2.0,67],[36.0,0.5,69],[36.5,0.5,71],[37.0,1.0,72],[38.0,1.0,71],[39.0,1.0,69],[40.0,1.0,67],[41.0,1.0,69],[42.0,1.0,71],[43.0,1.0,72],[44.0,1.0,67],[45.0,1.0,65],[46.0,2.0,64],[48.0,0.5,64],[48.5,0.5,62],[49.0,1.5,60],[50.5,0.5,62],[51.0,0.5,64],[51.5,0.5,65],[52.0,2.0,67],[54.0,0.5,72],[54.5,0.5,71],[55.0,2.0,69],[57.0,1.0,69],[58.0,3.0,67],[61.0,1.0,72],[62.0,1.0,71],[63.0,1.0,69],[64.0,1.0,67],[65.0,1.0,69],[66.0,1.0,71],[67.0,1.0,72],[68.0,1.0,67],[69.0,1.0,65],[70.0,3.0,64]]},
+{"t":"루돌프 사슴코는","bpm":138,"bar":4,"pk":0,"len":128,"mel":false,"lines":[{"b":0,"r":0,"w":[[["루",0,0.923,"C"],["돌",0.923,0.923,""],["프",1.846,0.923,""]],[["사",2.769,0.923,""],["슴",3.692,0.923,""],["코",4.615,0.923,""],["는",5.538,0.923,""]],[["매",6.462,0.923,""],["우",7.385,0.923,""]],[["반",8.308,0.923,""],["짝",9.231,0.923,""],["이",10.154,0.923,""],["는",11.077,0.923,""]],[["코",12,1,"G7"]]]},{"b":16,"r":0,"w":[[["만",16,0.923,"G7"],["일",16.923,0.923,""]],[["네",17.846,0.923,""],["가",18.769,0.923,""]],[["봤",19.692,0.923,""],["다",20.615,0.923,""],["면",21.538,0.923,""]],[["불",22.462,0.923,""],["붙",23.385,0.923,""],["는",24.308,0.923,""],["다",25.231,0.923,""]],[["했",26.154,0.923,""],["겠",27.077,0.923,""],["지",28,1,"C"]]]},{"b":32,"r":0,"w":[[["다",32,0.923,"C"],["른",32.923,0.923,""]],[["모",33.846,0.923,""],["든",34.769,0.923,""]],[["사",35.692,0.923,""],["슴",36.615,0.923,""],["들",37.538,0.923,""]],[["놀",38.462,0.923,""],["려",39.385,0.923,""],["대",40.308,0.923,""],["며",41.231,0.923,""]],[["웃",42.154,0.923,""],["었",43.077,0.923,""],["네",44,1,"G7"]]]},{"b":48,"r":0,"w":[[["가",48,0.923,"G7"],["엾",48.923,0.923,""],["은",49.846,0.923,""]],[["저",50.769,0.923,""]],[["루",51.692,0.923,""],["돌",52.615,0.923,""],["프",53.538,0.923,""]],[["외",54.462,0.923,""],["톨",55.385,0.923,""],["이",56.308,0.923,""],["가",57.231,0.923,""]],[["되",58.154,0.923,""],["었",59.077,0.923,""],["네",60,1,"C"]]]},{"b":64,"r":0,"w":[[["안",64,1.0,"F"],["개",65.0,1.0,""],["낀",66.0,1.0,""]],[["성",67.0,1.0,""],["탄",68,1,"C"],["절",69,1,""],["날",70,1,""]],[["산",72,1.0,"G7"],["타",73.0,1.0,""]],[["말",74.0,1.0,""],["하",75.0,1.0,""],["길",76,1,"C"]]]},{"b":80,"r":0,"w":[[["루",80,1.0,"D"],["돌",81.0,1.0,""],["프",82.0,1.0,""],["가",83.0,1.0,""]],[["밝",84,1,"G7"],["으",85,1,""],["니",86,1,""]],[["썰",88,0.8,"D"],["매",88.8,0.8,""],["를",89.6,0.8,""]],[["끌",90.4,0.8,""],["어",91.2,0.8,""],["주",92,1,"G7"],["렴",93,1,""]]]},{"b":96,"r":0,"w":[[["그",96,0.857,"C"]],[["후",96.857,0.857,""],["론",97.714,0.857,""]],[["사",98.571,0.857,""],["슴",99.429,0.857,""],["들",100.286,0.857,""],["이",101.143,0.857,""]],[["그",102.0,0.857,""],["를",102.857,0.857,""]],[["매",103.714,0.857,""],["우",104.571,0.857,""]],[["사",105.429,0.857,""],["랑",106.286,0.857,""],["했",107.143,0.857,""],["네",108,1,"G7"]]]},{"b":112,"r":0,"w":[[["루",112,0.857,"G7"],["돌",112.857,0.857,""],["프",113.714,0.857,""]],[["사",114.571,0.857,""],["슴",115.429,0.857,""],["코",116.286,0.857,""],["는",117.143,0.857,""]],[["길",118.0,0.857,""],["이",118.857,0.857,""]],[["길",119.714,0.857,""],["이",120.571,0.857,""]],[["기",121.429,0.857,""],["억",122.286,0.857,""],["되",123.143,0.857,""],["리",124,1,"C"]]]}],"n":[]},
+{"t":"울면 안돼","bpm":126,"bar":4,"pk":0,"len":128,"mel":false,"lines":[{"b":0,"r":0,"w":[[["울",0,1.0,"C"],["면",1.0,1.0,""]],[["안",2.0,1.0,""],["돼",3.0,1.0,""]],[["울",4,0.75,"F"],["면",4.75,0.75,""]],[["안",5.5,0.75,""],["돼",6.25,0.75,""]]]},{"b":8,"r":0,"w":[[["산",8,0.571,"C"],["타",8.571,0.571,""],["할",9.143,0.571,""],["아",9.714,0.571,""],["버",10.286,0.571,""],["지",10.857,0.571,""],["는",11.429,0.571,""]],[["우",12,0.6,"F"],["는",12.6,0.6,""]],[["애",13.2,0.6,""],["들",13.8,0.6,""],["엔",14.4,0.6,""]]]},{"b":16,"r":0,"w":[[["선",16,1,"C"],["물",18,1.0,"Am"],["을",19.0,1.0,""]],[["안",20,1,"Dm"]],[["주",22,1.0,"G7"],["신",23.0,1.0,""],["대",24,1,"C"],["요",25,1,""]]]},{"b":32,"r":0,"w":[[["산",32,0.571,"C"],["타",32.571,0.571,""],["할",33.143,0.571,""],["아",33.714,0.571,""],["버",34.286,0.571,""],["지",34.857,0.571,""],["는",35.429,0.571,""]],[["알",36,0.6,"F"],["고",36.6,0.6,""]],[["계",37.2,0.6,""],["신",37.8,0.6,""],["대",38.4,0.6,""]]]},{"b":40,"r":0,"w":[[["누",40,0.667,"C"],["가",40.667,0.667,""]],[["착",41.333,0.667,""],["한",42.0,0.667,""]],[["앤",42.667,0.667,""],["지",43.333,0.667,""]],[["나",44,0.75,"F"],["쁜",44.75,0.75,""]],[["앤",45.5,0.75,""],["지",46.25,0.75,""]]]},{"b":48,"r":0,"w":[[["오",48,1,"C"],["늘",50,0.667,"Am"],["밤",50.667,0.667,""],["에",51.333,0.667,""]],[["다",52,1,"Dm"],["녀",54,1.0,"G7"],["가",55.0,1.0,""],["신",56,1,"C"],["대",57,1,""]]]},{"b":64,"r":0,"w":[[["잠",64,0.875,"F"]],[["잘",64.875,0.875,""]],[["때",65.75,0.875,""],["나",66.625,0.875,""]],[["일",67.5,0.875,""],["어",68.375,0.875,""],["날",69.25,0.875,""]],[["때",70.125,0.875,""]]]},{"b":72,"r":0,"w":[[["짜",72,0.778,""],["증",72.778,0.778,""],["낼",73.556,0.778,""]],[["때",74.333,0.778,""]],[["장",75.111,0.778,""],["난",75.889,0.778,""],["할",76.667,0.778,""]],[["때",77.444,0.778,""],["도",78.222,0.778,""]]]},{"b":80,"r":0,"w":[[["산",80,1,"D"],["타",81,1,""],["할",82,1,""],["아",84,0.75,"G"],["버",84.75,0.75,""],["지",85.5,0.75,""],["는",86.25,0.75,""]]]},{"b":88,"r":0,"w":[[["모",88,0.667,"D"],["든",88.667,0.667,""]],[["것",89.333,0.667,""],["을",90.0,0.667,""]],[["알",90.667,0.667,""],["고",91.333,0.667,""]],[["계",92,1.0,"G"],["신",93.0,1.0,""],["대",94.0,1.0,""]]]},{"b":96,"r":0,"w":[[["울",96,1.0,"C"],["면",97.0,1.0,""]],[["안",98.0,1.0,""],["돼",99.0,1.0,""]],[["울",100,0.75,"F"],["면",100.75,0.75,""]],[["안",101.5,0.75,""],["돼",102.25,0.75,""]]]},{"b":104,"r":0,"w":[[["산",104,0.571,"C"],["타",104.571,0.571,""],["할",105.143,0.571,""],["아",105.714,0.571,""],["버",106.286,0.571,""],["지",106.857,0.571,""],["는",107.429,0.571,""]],[["우",108,0.6,"F"],["리",108.6,0.6,""]],[["마",109.2,0.6,""],["을",109.8,0.6,""],["을",110.4,0.6,""]]]},{"b":112,"r":0,"w":[[["오",112,1.0,"C"],["늘",113.0,1.0,""]],[["밤",114,1.0,"Am"],["에",115.0,1.0,""]],[["다",116,1,"Dm"],["녀",118,1.0,"G7"],["가",119.0,1.0,""],["신",120,1,"C"],["대",121,1,""]]]}],"n":[]},
+{"t":"징글벨","bpm":176,"bar":4,"pk":0,"len":128.0,"mel":true,"lines":[{"b":0,"r":0,"w":[[["흰",0,1.0,"C"]],[["눈",1.0,1.0,""]],[["사",2.0,1.0,""],["이",3.0,1.0,""],["로",4.0,4.0,""]],[["썰",8.0,1.0,""],["매",9.0,1.0,""],["를",10.0,1.0,""]],[["타",11.0,1.0,""],["고",12.0,4.0,"F"]]]},{"b":16.0,"r":0,"w":[[["달",16.0,1.0,""],["리",17.0,1.0,""],["는",18.0,1.0,""]],[["기",19.0,1.0,""],["분",20.0,4.0,"G7"]],[["상",24.0,1.0,""],["쾌",25.0,1.0,""],["도",26.0,1.0,""]],[["하",27.0,1.0,""],["다",28.0,4.0,"C"]]]},{"b":32.0,"r":0,"w":[[["종",32.0,1.0,"C"],["이",33.0,1.0,""]],[["울",34.0,1.0,""],["려",35.0,1.0,""],["서",36.0,4.0,""]],[["장",40.0,1.0,""],["단",41.0,1.0,""]],[["맞",42.0,1.0,""],["추",43.0,1.0,""],["니",44.0,4.0,"F"]]]},{"b":48.0,"r":0,"w":[[["흥",48.0,1.0,""],["겨",49.0,1.0,""],["워",50.0,1.0,""],["서",51.0,1.0,""]],[["소",52.0,1.0,"C"],["리",53.0,1.0,""]],[["높",54.0,1.0,""],["여",55.0,1.0,""]],[["노",56.0,1.0,"G7"],["래",57.0,1.0,""]],[["부",58.0,1.0,""],["르",59.0,1.0,""],["자",60.0,4.0,"C"]]]},{"b":64.0,"r":0,"w":[[["종",64.0,1.0,"C"],["소",65.0,1.0,""],["리",66.0,2.0,""]],[["울",68.0,1.0,""],["려",69.0,1.0,""],["라",70.0,2.0,""]],[["종",72.0,1.0,""],["소",73.0,1.0,""],["리",74.0,1.5,""]],[["울",75.5,0.5,""],["려",76.0,4.0,""]]]},{"b":80.0,"r":0,"w":[[["우",80.0,1.0,"F"],["리",81.0,1.0,""]],[["썰",82.0,1.5,""],["매",83.5,0.5,""]],[["빨",84.0,1.0,"C"],["리",85.0,1.0,""]],[["달",86.0,1.0,""],["려",87.0,1.0,""]],[["종",88.0,1.0,"D"],["소",89.0,1.0,""],["리",90.0,1.0,""]],[["울",91.0,1.0,""],["려",92.0,2.0,"G7"],["라",94.0,2.0,""]]]},{"b":96.0,"r":0,"w":[[["종",96.0,1.0,"C"],["소",97.0,1.0,""],["리",98.0,2.0,""]],[["울",100.0,1.0,""],["려",101.0,1.0,""],["라",102.0,2.0,""]],[["종",104.0,1.0,""],["소",105.0,1.0,""],["리",106.0,1.5,""]],[["울",107.5,0.5,""],["려",108.0,4.0,""]]]},{"b":112.0,"r":0,"w":[[["기",112.0,1.0,"F"],["쁜",113.0,1.0,""]],[["노",114.0,1.5,""],["래",115.5,0.5,""]],[["부",116.0,1.0,"C"],["르",117.0,1.0,""],["면",118.0,1.0,""],["서",119.0,1.0,""]],[["빨",120.0,1.0,"G7"],["리",121.0,1.0,""]],[["달",122.0,1.0,""],["리",123.0,1.0,""],["자",124.0,4.0,"C"]]]}],"n":[[0,1.0,67],[1.0,1.0,76],[2.0,1.0,74],[3.0,1.0,72],[4.0,4.0,67],[8.0,1.0,67],[9.0,1.0,76],[10.0,1.0,74],[11.0,1.0,72],[12.0,4.0,69],[16.0,1.0,69],[17.0,1.0,77],[18.0,1.0,76],[19.0,1.0,74],[20.0,4.0,71],[24.0,1.0,79],[25.0,1.0,79],[26.0,1.0,77],[27.0,1.0,74],[28.0,4.0,76],[32.0,1.0,67],[33.0,1.0,76],[34.0,1.0,74],[35.0,1.0,72],[36.0,4.0,67],[40.0,1.0,67],[41.0,1.0,76],[42.0,1.0,74],[43.0,1.0,72],[44.0,4.0,69],[48.0,1.0,69],[49.0,1.0,77],[50.0,1.0,76],[51.0,1.0,74],[52.0,1.0,79],[53.0,1.0,79],[54.0,1.0,79],[55.0,1.0,79],[56.0,1.0,81],[57.0,1.0,79],[58.0,1.0,77],[59.0,1.0,74],[60.0,4.0,72],[64.0,1.0,76],[65.0,1.0,76],[66.0,2.0,76],[68.0,1.0,76],[69.0,1.0,76],[70.0,2.0,76],[72.0,1.0,76],[73.0,1.0,79],[74.0,1.5,72],[75.5,0.5,74],[76.0,4.0,76],[80.0,1.0,77],[81.0,1.0,77],[82.0,1.5,77],[83.5,0.5,77],[84.0,1.0,77],[85.0,1.0,76],[86.0,1.0,76],[87.0,1.0,76],[88.0,1.0,76],[89.0,1.0,74],[90.0,1.0,74],[91.0,1.0,76],[92.0,2.0,74],[94.0,2.0,79],[96.0,1.0,76],[97.0,1.0,76],[98.0,2.0,76],[100.0,1.0,76],[101.0,1.0,76],[102.0,2.0,76],[104.0,1.0,76],[105.0,1.0,79],[106.0,1.5,72],[107.5,0.5,74],[108.0,4.0,76],[112.0,1.0,77],[113.0,1.0,77],[114.0,1.5,77],[115.5,0.5,77],[116.0,1.0,77],[117.0,1.0,76],[118.0,1.0,76],[119.0,1.0,76],[120.0,1.0,79],[121.0,1.0,79],[122.0,1.0,77],[123.0,1.0,74],[124.0,4.0,72]]},
+{"t":"기쁘다 구주 오셨네","bpm":84,"bar":2,"pk":0,"len":38.0,"mel":true,"lines":[{"b":0,"r":0,"w":[[["기",0,1.0,"C"],["쁘",1.0,0.75,""],["다",1.75,0.25,""]],[["구",2.0,1.5,""],["주",3.5,0.5,""]],[["오",4.0,1.0,""],["셨",5.0,1.0,""],["네",6.0,1.5,""]],[["만",7.5,0.5,""]],[["백",8.0,1.5,"F"],["성",9.5,0.5,""]],[["맞",10.0,1.5,"G7"],["으",11.5,0.5,""],["라",12.0,1.5,"C"]]]},{"b":13.5,"r":0,"w":[[["온",13.5,0.5,"C"]],[["교",14.0,1.0,""],["회",15.0,1.0,""],["여",16.0,1.5,""]],[["다",17.5,0.5,""]],[["일",18.0,1.0,""],["어",19.0,1.0,""],["나",20.0,1.5,""]],[["다",21.5,0.5,""]],[["찬",22.0,0.5,""],["양",22.5,0.5,""],["하",23.0,0.5,""],["여",23.5,0.5,""],["라",24.0,1.5,""]]]},{"b":25.5,"r":0,"w":[[["다",25.5,0.5,""]],[["찬",26.0,0.5,"G7"],["양",26.5,0.5,""],["하",27.0,0.5,""],["여",27.5,0.5,""],["라",28.0,1.5,""]]]},{"b":29.5,"r":0,"w":[[["다",29.5,0.5,""]],[["찬",30.0,1.5,"C"],["양",31.5,0.5,""]],[["찬",32.0,1.0,""],["양",33.0,0.5,""],["하",33.5,1.5,""],["여",35.0,1.0,"G7"],["라.",36.0,2.0,"C"]]]}],"n":[[0,1.0,72],[1.0,0.75,71],[1.75,0.25,69],[2.0,1.5,67],[3.5,0.5,65],[4.0,1.0,64],[5.0,1.0,62],[6.0,1.5,60],[7.5,0.5,67],[8.0,1.5,69],[9.5,0.5,69],[10.0,1.5,71],[11.5,0.5,71],[12.0,1.5,72],[13.5,0.5,72],[14.0,0.5,72],[14.5,0.5,71],[15.0,0.5,69],[15.5,0.5,67],[16.0,0.75,67],[16.75,0.25,65],[17.0,0.5,64],[17.5,0.5,72],[18.0,0.5,72],[18.5,0.5,71],[19.0,0.5,69],[19.5,0.5,67],[20.0,0.75,67],[20.75,0.25,65],[21.0,0.5,64],[21.5,0.5,64],[22.0,0.5,64],[22.5,0.5,64],[23.0,0.5,64],[23.5,0.25,64],[23.75,0.25,65],[24.0,1.5,67],[25.5,0.25,65],[25.75,0.25,64],[26.0,0.5,62],[26.5,0.5,62],[27.0,0.5,62],[27.5,0.25,62],[27.75,0.25,64],[28.0,1.5,65],[29.5,0.25,64],[29.75,0.25,62],[30.0,0.5,60],[30.5,1.0,72],[31.5,0.5,69],[32.0,0.75,67],[32.75,0.25,65],[33.0,0.5,64],[33.5,0.5,65],[34.0,1.0,64],[35.0,1.0,62],[36.0,2.0,60]]},
+{"t":"Last Christmas","bpm":108,"bar":4,"pk":0,"len":192,"mel":false,"lines":[{"b":0,"r":1,"w":[[["Last",0,0.875,"C"]],[["Christmas",0.875,1.75,""]],[["I",2.625,0.875,""]],[["gave",3.5,0.875,""]],[["you",4.375,0.875,""]],[["my",5.25,0.875,""]],[["heart",6.125,0.875,""]]]},{"b":8,"r":1,"w":[[["But",8,0.636,"Am"]],[["the",8.636,0.636,""]],[["very",9.273,1.273,""]],[["next",10.545,0.636,""]],[["day",11.182,0.636,""]],[["You",11.818,0.636,""]],[["gave",12.455,0.636,""]],[["it",13.091,0.636,""]],[["away",13.727,1.273,""]]]},{"b":16,"r":1,"w":[[["This",16,1.0,"Dm"]],[["year",17.0,1.0,""]],[["To",18.0,1.0,""]],[["save",19.0,1.0,""]],[["me",20.0,1.0,""]],[["from",21.0,1.0,""]],[["tears",22.0,1.0,""]]]},{"b":24,"r":1,"w":[[["I'll",24,0.875,"G7"]],[["give",24.875,0.875,""]],[["it",25.75,0.875,""]],[["to",26.625,0.875,""]],[["someone",27.5,1.75,""]],[["special",29.25,1.75,""]]]},{"b":32,"r":1,"w":[[["Last",32,0.875,"C"]],[["Christmas",32.875,1.75,""]],[["I",34.625,0.875,""]],[["gave",35.5,0.875,""]],[["you",36.375,0.875,""]],[["my",37.25,0.875,""]],[["heart",38.125,0.875,""]]]},{"b":40,"r":1,"w":[[["But",40,0.636,"Am"]],[["the",40.636,0.636,""]],[["very",41.273,1.273,""]],[["next",42.545,0.636,""]],[["day",43.182,0.636,""]],[["You",43.818,0.636,""]],[["gave",44.455,0.636,""]],[["it",45.091,0.636,""]],[["away",45.727,1.273,""]]]},{"b":48,"r":1,"w":[[["This",48,1.0,"Dm"]],[["year",49.0,1.0,""]],[["To",50.0,1.0,""]],[["save",51.0,1.0,""]],[["me",52.0,1.0,""]],[["from",53.0,1.0,""]],[["tears",54.0,1.0,""]]]},{"b":56,"r":1,"w":[[["I'll",56,0.875,"G7"]],[["give",56.875,0.875,""]],[["it",57.75,0.875,""]],[["to",58.625,0.875,""]],[["someone",59.5,1.75,""]],[["special",61.25,1.75,""]]]},{"b":64,"r":0,"w":[[["Once",64,0.8,"C"]],[["bitten",64.8,1.6,""]],[["and",66.4,0.8,""]],[["twice",67.2,0.8,""]],[["shy",68,0.5,"Am"]],[["I",68.5,0.5,""]],[["keep",69.0,0.5,""]],[["my",69.5,0.5,""]],[["distance",70.0,1.0,""]]]},{"b":72,"r":0,"w":[[["But",72,1,""]],[["you",73,1,""]],[["still",74,1,""]],[["catch",75,1,""]],[["my",76,1,""]],[["eyes",77,1,""]]]},{"b":80,"r":0,"w":[[["Tell",80,0.7,"Dm"]],[["me",80.7,0.7,""]],[["baby",81.4,1.4,""]],[["do",82.8,0.7,""]],[["you",83.5,0.7,""]],[["recognize",84.2,2.1,""]],[["me",86.3,0.7,""]]]},{"b":88,"r":0,"w":[[["Well",88,0.7,"G7"]],[["it's",88.7,0.7,""]],[["been",89.4,0.7,""]],[["a",90.1,0.7,""]],[["year",90.8,0.7,""]],[["It",91.5,0.7,""]],[["doesn't",92.2,0.7,""]],[["surprise",92.9,1.4,""]],[["me",94.3,0.7,""]]]},{"b":96,"r":0,"w":[[["Happy",96,1.167,"C"]],[["Christmas",97.167,1.167,""]],[["I",98.333,0.583,""]],[["wrapped",98.917,1.167,""]],[["it",100.083,0.583,""]],[["up",100.667,0.583,""]],[["and",101.25,0.583,""]],[["sent",101.833,0.583,""]],[["it",102.417,0.583,""]]]},{"b":104,"r":0,"w":[[["With",104,0.7,"Am"]],[["a",104.7,0.7,""]],[["note",105.4,0.7,""]],[["saying",106.1,0.7,""]],[["I",106.8,0.7,""]],[["love",107.5,0.7,""]],[["you",108.2,0.7,""]],[["I",108.9,0.7,""]],[["meant",109.6,0.7,""]],[["it",110.3,0.7,""]]]},{"b":112,"r":0,"w":[[["Now",112,0.875,"Dm"]],[["I",112.875,0.875,""]],[["know",113.75,0.875,""]],[["what",114.625,0.875,""]],[["a",115.5,0.875,""]],[["fool",116.375,0.875,""]],[["I've",117.25,0.875,""]],[["been",118.125,0.875,""]]]},{"b":120,"r":0,"w":[[["But",120,0.429,"G7"]],[["if",120.429,0.429,""]],[["you",120.857,0.429,""]],[["kissed",121.286,0.857,""]],[["me",122.143,0.429,""]],[["now",122.571,0.429,""]]]},{"b":124,"r":0,"w":[[["I",124,0.429,""]],[["know",124.429,0.429,""]],[["you'd",124.857,0.429,""]],[["fool",125.286,0.429,""]],[["me",125.714,0.429,""]],[["again",126.143,0.857,""]]]},{"b":128,"r":1,"w":[[["Last",128,0.875,"C"]],[["Christmas",128.875,1.75,""]],[["I",130.625,0.875,""]],[["gave",131.5,0.875,""]],[["you",132.375,0.875,""]],[["my",133.25,0.875,""]],[["heart",134.125,0.875,""]]]},{"b":136,"r":1,"w":[[["But",136,0.636,"Am"]],[["the",136.636,0.636,""]],[["very",137.273,1.273,""]],[["next",138.545,0.636,""]],[["day",139.182,0.636,""]],[["You",139.818,0.636,""]],[["gave",140.455,0.636,""]],[["it",141.091,0.636,""]],[["away",141.727,1.273,""]]]},{"b":144,"r":1,"w":[[["This",144,1.0,"Dm"]],[["year",145.0,1.0,""]],[["To",146.0,1.0,""]],[["save",147.0,1.0,""]],[["me",148.0,1.0,""]],[["from",149.0,1.0,""]],[["tears",150.0,1.0,""]]]},{"b":152,"r":1,"w":[[["I'll",152,0.875,"G7"]],[["give",152.875,0.875,""]],[["it",153.75,0.875,""]],[["to",154.625,0.875,""]],[["someone",155.5,1.75,""]],[["special",157.25,1.75,""]]]},{"b":160,"r":1,"w":[[["Last",160,0.875,"C"]],[["Christmas",160.875,1.75,""]],[["I",162.625,0.875,""]],[["gave",163.5,0.875,""]],[["you",164.375,0.875,""]],[["my",165.25,0.875,""]],[["heart",166.125,0.875,""]]]},{"b":168,"r":1,"w":[[["But",168,0.636,"Am"]],[["the",168.636,0.636,""]],[["very",169.273,1.273,""]],[["next",170.545,0.636,""]],[["day",171.182,0.636,""]],[["You",171.818,0.636,""]],[["gave",172.455,0.636,""]],[["it",173.091,0.636,""]],[["away",173.727,1.273,""]]]},{"b":176,"r":1,"w":[[["This",176,1.0,"Dm"]],[["year",177.0,1.0,""]],[["To",178.0,1.0,""]],[["save",179.0,1.0,""]],[["me",180.0,1.0,""]],[["from",181.0,1.0,""]],[["tears",182.0,1.0,""]]]},{"b":184,"r":1,"w":[[["I'll",184,0.875,"G7"]],[["give",184.875,0.875,""]],[["it",185.75,0.875,""]],[["to",186.625,0.875,""]],[["someone",187.5,1.75,""]],[["special",189.25,1.75,""]]]}],"n":[]}
+];
+// 운지: 6번줄→1번줄, -1은 치지 않는 줄
+const SH={C:[-1,3,2,0,1,0],Dm:[-1,-1,0,2,3,1],G7:[3,2,0,0,0,1],C7:[-1,3,2,3,1,0],F:[1,3,3,2,1,1],Am:[-1,0,2,2,1,0],D:[-1,-1,0,2,3,2],G:[3,2,0,0,0,3]};
+const OPEN=[40,45,50,55,59,64],$=i=>document.getElementById(i);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('carol.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('carol.'+k,JSON.stringify(v))}catch{}}};
+const opt={gt:store.get('gt',true),ml:store.get('ml',true),ck:store.get('ck',false),rp:store.get('rp',false)};
+let si=0,S,syl=[],chd=[],ev=[],pos=0,playing=false,rate=store.get('tempo',100)/100;
+
+/* 그림 */
+const tree=(x,y,h,c)=>`<g transform="translate(${x} ${y}) scale(${h/100})"><path d="M-4-8h8V6h-8z" fill="#5b3a24"/>`+[[62,8,36],[80,32,28],[100,56,20]].map(([t,b,w])=>`<path d="M0-${t}L${w}-${b}Q0-${b-7}-${w}-${b}Z" fill="${c}"/><path d="M0-${t}L${w}-${b}Q${w/2}-${b-5} 0-${b-3.5}Z" fill="#0c3326" opacity=".22"/><path d="M0-${t}L${w*.34}-${t-(t-b)*.34}Q0-${t-(t-b)*.46}-${w*.34}-${t-(t-b)*.34}Z" fill="#fff"/>`).join('')+'</g>';
+let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+$('scene').innerHTML=Array.from({length:70},()=>`<circle cx="${rnd()*1200|0}" cy="${rnd()*150|0}" r="${(.8+rnd()*1.8).toFixed(1)}" fill="#fff" opacity="${(.3+rnd()*.6).toFixed(2)}"/>`).join('')
++'<path d="M0 128Q200 70 420 120T820 112T1200 96V190H0Z" fill="#2c6b51"/>'
++[[300,120,46],[345,126,34],[860,118,40],[905,120,54],[700,132,30]].map(a=>tree(...a,'#3c8262')).join('')
++[[50,172,120],[140,176,158],[225,170,96],[985,172,104],[1070,176,165],[1155,172,122]].map(a=>tree(...a,'#2f7a55')).join('')
++'<path d="M0 158Q180 128 380 160T760 158T1200 150V190H0Z" fill="#dcebe4"/><path d="M0 170Q220 146 520 174T1200 164V190H0Z" fill="#fff"/>';
+const COL=['#e2453c','#f3c14b','#ffffff','#6fc28e'];
+$('nav').innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><svg viewBox="0 0 100 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q50 34 100 6" fill="none" stroke="#061d15" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 100 58" aria-hidden="true"><circle class="glow" cx="50" cy="36" r="24" fill="${COL[i%4]}" opacity=".5"/><path d="M46 18h8v8h-8z" fill="#c9a14a"/><path d="M50 52C41 48 41 26 46 26h8C59 26 59 48 50 52Z" fill="${COL[i%4]}"/><path d="M47 30Q44.500 37 47 43" stroke="#fff" stroke-width="1.500" fill="none" opacity=".7"/></svg>${s.t}</button>`).join('');
+const diagram=n=>{const f=SH[n];if(!f)return'';let o='<g stroke="currentColor" stroke-width="1.500">';for(let i=0;i<6;i++)o+=`<path d="M${15+i*14} 20V104"/>`;for(let k=0;k<5;k++)o+=`<path d="M15 ${20+k*21}H85" stroke-width="${k?1.5:5}"/>`;o+='</g>';
+if(n==='F')o+='<rect x="10" y="25" width="80" height="11" rx="5.500" fill="#f3c14b"/>';
+f.forEach((v,i)=>{const x=15+i*14;o+=v<0?`<path d="M${x-3.500} 6l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.800"/>`:v===0?`<circle cx="${x}" cy="9.500" r="3.800" fill="none" stroke="currentColor" stroke-width="1.800"/>`:n==='F'&&v===1?'':`<circle cx="${x}" cy="${9.5+v*21}" r="6" fill="#f3c14b" stroke="#0c3326"/>`});return o};
+
+/* 곡 불러오기 */
+function load(i){si=(i+SONGS.length)%SONGS.length;S=SONGS[si];store.set('song',si);pos=0;syl=[];chd=[];
+$('ttl').textContent=S.t;$('info').textContent=S.mel?'기타 반주와 멜로디가 함께 나옵니다. 가사 줄을 누르면 그 줄부터 시작합니다.':'멜로디 없이 기타 반주만 나옵니다. 반주에 맞춰 불러 보세요. 가사 줄을 누르면 그 줄부터 시작합니다.';
+$('lyr').innerHTML=S.lines.map((l,k)=>`<div class="ln" data-k="${k}">${l.w.map(w=>`<span class="w">${w.map(s=>`<span class="s">${s[3]?`<b>${s[3]}</b>`:''}${s[0]}</span>`).join('')}</span>`).join('')}</div>`).join('');
+const els=[...$('lyr').querySelectorAll('.s')],lns=[...$('lyr').children];let q=0;
+S.lines.forEach((l,k)=>l.w.flat().forEach(s=>{const e=els[q++];syl.push({b:s[1],d:s[2],e,l:lns[k]});if(s[3])chd.push({b:s[1],c:s[3],e:e.querySelector('b')})}));
+document.querySelectorAll('#nav button').forEach((b,k)=>b.setAttribute('aria-current',k===si));
+const nb=$('nav').children[si];$('nav').scrollTo({left:nb.offsetLeft-$('nav').clientWidth/2+nb.offsetWidth/2});
+$('ml').disabled=!S.mel;build();last={};$('tv').textContent=Math.round(S.bpm*rate)+' BPM';paint(0)}
+
+/* 연주 이벤트: 코드 자리마다 치고, 사이는 박자 패턴으로 채움 */
+const PAT={2:[[0,'b'],[.5,'u'],[1,'d'],[1.5,'u']],3:[[0,'b'],[1,'d'],[2,'d'],[2.5,'u']],4:[[0,'b'],[1,'d'],[2,'b2'],[3,'d'],[3.5,'u']]};
+const POP=[[0,'d'],[1,'d'],[1.5,'u'],[2.5,'u'],[3,'d'],[3.5,'u']];
+function build(){ev=[];const at=b=>{let c=chd[0].c;for(const x of chd){if(x.b>b+.01)break;c=x.c}return c};
+chd.forEach(x=>ev.push([x.b,'g','d',x.c]));
+const p=S.t==='Last Christmas'?POP:PAT[S.bar];
+for(let b=S.pk-S.bar;b<S.len;b+=S.bar)p.forEach(([o,k])=>{const t=b+o;if(t<0||t>=S.len-.6)return;
+ const hit=ev.findIndex(e=>e[1]==='g'&&Math.abs(e[0]-t)<.01);if(hit>=0&&chd.some(c=>Math.abs(c.b-t)<.01)){if(k[0]==='b')ev[hit][2]='bd';return}
+ if(chd.some(c=>Math.abs(c.b-t)<.4))return;ev.push([t,'g',k,at(t)])});
+for(let b=start0();b<S.len;b++)ev.push([b,'k',(((b-S.pk)%S.bar)+S.bar)%S.bar===0]);
+S.n.forEach(n=>ev.push([n[0],'m',n[1],n[2]]));ev.sort((a,b)=>a[0]-b[0])}
+const start0=()=>S.pk?-(2*S.bar-S.pk):-S.bar;
+
+/* 소리 */
+let ac,out,bus,wet,idx=0,t0=0,p0=0,tm;const ks={};
+function init(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;out=ac.createGain();out.gain.value=.9;out.connect(cp).connect(ac.destination);
+const n=ac.sampleRate*1.6|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
+wet=ac.createConvolver();wet.buffer=ir;const g=ac.createGain();g.gain.value=.16;wet.connect(g).connect(out)}
+function newBus(){bus=ac.createGain();bus.connect(out);bus.connect(wet)}
+function pluckBuf(m){if(ks[m])return ks[m];const sr=ac.sampleRate,f=440*2**((m-69)/12),P=sr/f-.5,N=Math.floor(P),fr=P-N,n=sr*2.4|0,b=ac.createBuffer(1,n,sr),d=b.getChannelData(0);let lp=0;const ex=new Float32Array(N+2);
+for(let i=0;i<N;i++){lp+=.45*((Math.random()*2-1)-lp);ex[i]=lp}const pick=Math.max(1,N*.18|0);
+const z=i=>i<0?0:d[i],dec=.9965-Math.max(0,m-52)*.00004;
+for(let i=0;i<n;i++){const e=i<N?ex[i]-(i>=pick?ex[i-pick]:0):0;const a=z(i-N)*(1-fr)+z(i-N-1)*fr,c=z(i-N-1)*(1-fr)+z(i-N-2)*fr;d[i]=e+dec*.5*(a+c)}
+let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(d[i]));for(let i=0;i<n;i++)d[i]*=Math.min(1,(n-i)/4000)/mx;return ks[m]=b}
+let ring=[];
+function pluck(m,t,v){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=pluckBuf(m);g.gain.value=v;s.connect(g).connect(bus);s.start(t);ring.push(g)}
+function guitar(k,c,t){const f=SH[c],st=f.map((v,i)=>v<0?0:OPEN[i]+v).filter(Boolean);
+if(k!=='u'&&k!=='b2'||ring.length>14){ring.forEach(g=>g.gain.setTargetAtTime(0,t,.05));ring=[]}
+if(k==='b')return pluck(st[0],t,.5);if(k==='b2')return pluck(st[1],t,.42);
+const o=k==='u'?st.slice(-3).reverse():st;o.forEach((m,i)=>pluck(m,t+i*(k==='u'?.009:.013),(k==='u'?.15:.24)*(i===0&&k==='bd'?1.7:1)))}
+function bell(m,d,t){const f=440*2**((m-69)/12);[[1,.26,1],[2,.09,.6],[4,.035,.22]].forEach(([x,v,l])=>{const o=ac.createOscillator(),g=ac.createGain(),T=Math.max(.35,d*1.1)*l+.12;o.frequency.value=f*x;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.setTargetAtTime(v*.55,t+.01,.12);g.gain.setTargetAtTime(0,t+T*.8,.09);o.connect(g).connect(bus);o.start(t);o.stop(t+T+.6)})}
+function click(a,t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=a?1500:1050;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(bus);o.start(t);o.stop(t+.06)}
+const bps=()=>S.bpm*rate/60,beatAt=t=>p0+(t-t0)*bps();
+function tick(){const lim=ac.currentTime+(document.hidden?1.6:.16);while(idx<ev.length){const e=ev[idx],t=t0+(e[0]-p0)/bps();if(t>lim)break;idx++;const T=Math.max(t,ac.currentTime);
+if(e[1]==='g'){if(opt.gt)guitar(e[2],e[3],T)}else if(e[1]==='m'){if(opt.ml)bell(e[3],e[2]/bps(),T)}else if(opt.ck||e[0]<0)click(e[2],T)}
+if(beatAt(ac.currentTime)>S.len+1){if(opt.rp)go(start0());else if(si<SONGS.length-1){load(si+1);go(start0())}else{stop();pos=0;paint(0)}}}
+function silence(){if(bus){const b=bus;b.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>b.disconnect(),300)}ring=[]}
+function go(b){init();ac.resume();silence();newBus();p0=b;t0=ac.currentTime+.08;idx=ev.findIndex(e=>e[0]>=b-.001);if(idx<0)idx=ev.length;playing=true;clearInterval(tm);tm=setInterval(tick,40);tick();ui();cancelAnimationFrame(raf);frame()}
+function stop(){if(playing)pos=Math.max(0,beatAt(ac.currentTime));playing=false;clearInterval(tm);silence();ui()}
+function toggle(){playing?stop():go(pos>.05?pos:start0())}
+function seek(b){pos=b;if(playing)go(b);else paint(b)}
+function ui(){$('pi').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l14 8-14 8z');$('play').setAttribute('aria-label',playing?'멈춤':'재생')}
+
+/* 화면 */
+let raf,last={},drag=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function frame(){if(!playing)return;pos=beatAt(ac.currentTime-(ac.outputLatency||0));paint(pos);raf=requestAnimationFrame(frame)}
+const find=(a,b)=>{let k=-1;while(k+1<a.length&&a[k+1].b<=b+.001)k++;return k};
+function paint(b){const k=find(syl,b),c=find(chd,b),live=playing||b>0;
+const on=live&&k>=0&&b<syl[k].b+Math.max(syl[k].d,.4)?k:-1;
+if(last.k!==k||last.on!==on||last.live!==live){syl.forEach((s,i)=>{s.e.classList.toggle('past',live&&i<=k&&i!==on&&s.l===syl[k].l);s.e.classList.toggle('on',i===on)});
+const L=k>=0&&live?syl[k].l:syl[0].l;if(L!==last.L){last.L?.classList.remove('now');L.classList.add('now');if(playing)L.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})}last.L=L;last.k=k;last.on=on;last.live=live}
+if(last.c!==c||last.cl!==live){chd.forEach((x,i)=>x.e.classList.toggle('on',live&&i===c));const a=chd[Math.max(c,0)],n=chd[Math.max(c,0)+1];$('cn').textContent=a.c;$('cs').innerHTML=diagram(a.c);$('nn').textContent=n?n.c:'끝';$('ns').innerHTML=n?diagram(n.c):'';last.c=c;last.cl=live}
+$('nav').children[si].classList.toggle('beat',playing&&((b%1)+1)%1<.4);
+if(!drag)$('seek').value=Math.max(0,b)/S.len*1000}
+
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=playing;if(p)stop();load(+b.dataset.i);if(p)go(start0())};
+$('lyr').onclick=e=>{const l=e.target.closest('.ln');if(l)go(S.lines[l.dataset.k].b)};
+$('play').onclick=toggle;const jump=d=>{const p=playing;if(p)stop();load(si+d);if(p)go(start0())};$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
+$('seek').oninput=()=>{drag=true};$('seek').onchange=()=>{drag=false;seek(Math.min(S.len-.1,$('seek').value/1000*S.len))};
+$('tempo').value=rate*100;$('tempo').oninput=()=>{const v=+$('tempo').value/100;if(playing){const n=ac.currentTime;p0=beatAt(n);t0=n}rate=v;store.set('tempo',v*100);$('tv').textContent=Math.round(S.bpm*rate)+' BPM'};
+for(const k of['gt','ml','ck','rp']){$(k).setAttribute('aria-pressed',opt[k]);$(k).onclick=()=>{opt[k]=!opt[k];$(k).setAttribute('aria-pressed',opt[k]);store.set(k,opt[k])}}
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,input')){e.preventDefault();toggle()}});
+load(Math.min(store.get('song',0)|0,SONGS.length-1));
+}
+</script>
+</body></html>
