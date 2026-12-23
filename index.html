@@ -78,7 +78,7 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--gold);curso
 .tg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1d00;font-weight:500}.tg button:disabled{opacity:.45;cursor:default}
 @media(max-width:860px){#bar .wrap{grid-template-columns:auto minmax(0,1fr);column-gap:12px}.tg{grid-column:1/-1;justify-content:center;flex-wrap:nowrap}.tg button{padding:0 11px;font-size:14px;white-space:nowrap}}
 @media(max-width:480px){#tempoL{grid-template-columns:minmax(0,1fr);gap:0;text-align:center;font-size:14px}#tempoL label{display:none}.tr{gap:0}}
-@media(max-width:640px){body{padding-bottom:150px}.ln{scroll-margin:130px 0 170px}
+@media(max-width:640px){body{padding-bottom:120px}.ln{scroll-margin:130px 0 170px}
 #bar .wrap{padding-block:4px 6px;gap:2px 10px}
 #bar input[type=range]{height:20px}
 .tr{gap:0}.tr button{width:38px;height:38px;min-height:0}.tr svg{width:18px}
@@ -90,7 +90,6 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--gold);curso
 <input type="range" id="seek" min="0" max="1000" value="0" aria-label="재생 위치">
 <div class="tr"><button id="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button><button id="play" aria-label="재생"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4l14 8-14 8z"/></svg></button><button id="next" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4l11 8L4 20z"/></svg></button></div>
 <div id="tempoL"><label for="tempo">빠르기</label><input type="range" id="tempo" min="50" max="130" step="5" value="100"><output id="tv" for="tempo"></output></div>
-<div class="tg"><button id="gt" aria-pressed="true">기타</button><button id="ml" aria-pressed="true">멜로디</button><button id="ck" aria-pressed="false">박자음</button><button id="rp" aria-pressed="false">한 곡 반복</button></div>
 </div></div>
 <script>
 {
@@ -108,7 +107,7 @@ const SONGS=[
 const SH={C:[-1,3,2,0,1,0],Dm:[-1,-1,0,2,3,1],G7:[3,2,0,0,0,1],C7:[-1,3,2,3,1,0],F:[1,3,3,2,1,1],Am:[-1,0,2,2,1,0],D:[-1,-1,0,2,3,2],G:[3,2,0,0,0,3]};
 const OPEN=[40,45,50,55,59,64],$=i=>document.getElementById(i);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('carol.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('carol.'+k,JSON.stringify(v))}catch{}}};
-const opt={gt:store.get('gt',true),ml:store.get('ml',true),ck:store.get('ck',false),rp:store.get('rp',false)};
+const opt={gt:true,ml:true,ck:false,rp:false};
 let si=0,S,syl=[],chd=[],ev=[],pos=0,playing=false,rate=store.get('tempo',100)/100;
 
 /* 그림 */
@@ -133,7 +132,7 @@ const els=[...$('lyr').querySelectorAll('.s')],lns=[...$('lyr').children];let q=
 S.lines.forEach((l,k)=>l.w.flat().forEach(s=>{const e=els[q++];syl.push({b:s[1],d:s[2],e,l:lns[k]});if(s[3])chd.push({b:s[1],c:s[3],e:e.querySelector('b')})}));
 document.querySelectorAll('#nav button').forEach((b,k)=>b.setAttribute('aria-current',k===si));
 const nb=$('nav').children[si];$('nav').scrollTo({left:nb.offsetLeft-$('nav').clientWidth/2+nb.offsetWidth/2});
-$('ml').disabled=!S.mel;build();last={};$('tv').textContent=Math.round(S.bpm*rate)+' BPM';paint(0)}
+build();last={};$('tv').textContent=Math.round(S.bpm*rate)+' BPM';paint(0)}
 
 /* 연주 이벤트: 코드 자리마다 치고, 사이는 박자 패턴으로 채움 */
 const PAT={2:[[0,'b'],[.5,'u'],[1,'d'],[1.5,'u']],3:[[0,'b'],[1,'d'],[2,'d'],[2.5,'u']],4:[[0,'b'],[1,'d'],[2,'b2'],[3,'d'],[3.5,'u']]};
@@ -172,7 +171,7 @@ function tick(){const lim=ac.currentTime+(document.hidden?1.6:.16);while(idx<ev.
 if(e[1]==='g'){if(opt.gt)guitar(e[2],e[3],T)}else if(e[1]==='m'){if(opt.ml)bell(e[3],e[2]/bps(),T)}else if(opt.ck||e[0]<0)click(e[2],T)}
 if(beatAt(ac.currentTime)>S.len+1){if(opt.rp)go(start0());else if(si<SONGS.length-1){load(si+1);go(start0())}else{stop();pos=0;paint(0)}}}
 function silence(){if(bus){const b=bus;b.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>b.disconnect(),300)}ring=[]}
-function go(b){init();ac.resume();silence();newBus();p0=b;t0=ac.currentTime+.08;idx=ev.findIndex(e=>e[0]>=b-.001);if(idx<0)idx=ev.length;playing=true;clearInterval(tm);tm=setInterval(tick,40);tick();ui();cancelAnimationFrame(raf);frame()}
+function go(b){init();ac.resume();silence();newBus();p0=b;t0=ac.currentTime+.08;last.sc=null;idx=ev.findIndex(e=>e[0]>=b-.001);if(idx<0)idx=ev.length;playing=true;clearInterval(tm);tm=setInterval(tick,40);tick();ui();cancelAnimationFrame(raf);frame()}
 function stop(){if(playing)pos=Math.max(0,beatAt(ac.currentTime));playing=false;clearInterval(tm);silence();ui()}
 function toggle(){playing?stop():go(pos>.05?pos:start0())}
 function seek(b){pos=b;if(playing)go(b);else paint(b)}
@@ -186,17 +185,20 @@ const find=(a,b)=>{let k=-1;while(k+1<a.length&&a[k+1].b<=b+.001)k++;return k};
 function paint(b){const k=find(syl,b),c=find(chd,b),live=playing||b>0;
 const on=live&&k>=0&&b<syl[k].b+Math.max(syl[k].d,.4)?k:-1;
 if(last.k!==k||last.on!==on||last.live!==live){syl.forEach((s,i)=>{s.e.classList.toggle('past',live&&i<=k&&i!==on&&s.l===syl[k].l);s.e.classList.toggle('on',i===on)});
-const L=k>=0&&live?syl[k].l:syl[0].l;if(L!==last.L){last.L?.classList.remove('now');L.classList.add('now');if(playing)L.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})}last.L=L;last.k=k;last.on=on;last.live=live}
+const L=k>=0&&live?syl[k].l:syl[0].l;if(L!==last.L){last.L?.classList.remove('now');L.classList.add('now');}last.L=L;last.k=k;last.on=on;last.live=live}
 if(last.c!==c||last.cl!==live){chd.forEach((x,i)=>x.e.classList.toggle('on',live&&i===c));const a=chd[Math.max(c,0)],n=chd[Math.max(c,0)+1];$('cn').textContent=a.c;$('cs').innerHTML=diagram(a.c);$('nn').textContent=n?n.c:'끝';$('ns').innerHTML=n?diagram(n.c):'';last.c=c;last.cl=live}
 $('nav').children[si].classList.toggle('beat',playing&&((b%1)+1)%1<.4);
+if(playing&&last.L&&last.sc!==last.L){last.sc=last.L;follow(last.L)}
 if(!drag)$('seek').value=Math.max(0,b)/S.len*1000}
+/* 자동 스크롤: 위 코드표와 아래 재생 바 사이 한가운데로 지금 줄을 옮김 */
+const narrow=matchMedia('(max-width:760px)');
+function follow(L){const r=L.getBoundingClientRect(),top=narrow.matches?document.querySelector('aside').offsetHeight:0,bot=$('bar').offsetHeight,mid=top+(innerHeight-top-bot)/2;scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-mid),behavior:calm.matches?'auto':'smooth'})}
 
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=playing;if(p)stop();load(+b.dataset.i);if(p)go(start0())};
 $('lyr').onclick=e=>{const l=e.target.closest('.ln');if(l)go(S.lines[l.dataset.k].b)};
 $('play').onclick=toggle;const jump=d=>{const p=playing;if(p)stop();load(si+d);if(p)go(start0())};$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
 $('seek').oninput=()=>{drag=true};$('seek').onchange=()=>{drag=false;seek(Math.min(S.len-.1,$('seek').value/1000*S.len))};
 $('tempo').value=rate*100;$('tempo').oninput=()=>{const v=+$('tempo').value/100;if(playing){const n=ac.currentTime;p0=beatAt(n);t0=n}rate=v;store.set('tempo',v*100);$('tv').textContent=Math.round(S.bpm*rate)+' BPM'};
-for(const k of['gt','ml','ck','rp']){$(k).setAttribute('aria-pressed',opt[k]);$(k).onclick=()=>{opt[k]=!opt[k];$(k).setAttribute('aria-pressed',opt[k]);store.set(k,opt[k])}}
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,input')){e.preventDefault();toggle()}});
 load(Math.min(store.get('song',0)|0,SONGS.length-1));
 }
